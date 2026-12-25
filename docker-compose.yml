@@ -1,0 +1,78 @@
+
+name: ai-expense-tracker
+
+services:
+
+  # =====================================
+  # FASTAPI BACKEND
+  # =====================================
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+
+    ports:
+      - "127.0.0.1:8000:8000"
+
+    env_file:
+      - .env
+
+    environment:
+      DATABASE_URL: sqlite:////app/data/expenses.db
+      CHROMA_PATH: /app/data/chroma_data
+      DOCS_DIRECTORY: /app/backend/docs
+      OLLAMA_URL: http://ollama:11434
+      MODEL_NAME: llama3.2:1b
+
+    volumes:
+      - app_data:/app/data
+
+    depends_on:
+      - ollama
+
+    restart: unless-stopped
+
+  # =====================================
+  # STREAMLIT FRONTEND
+  # =====================================
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+
+    ports:
+      - "127.0.0.1:8501:8501"
+
+    environment:
+      API_URL: http://backend:8000
+
+    depends_on:
+      - backend
+
+    restart: unless-stopped
+
+  # =====================================
+  # OLLAMA AI MODEL
+  # =====================================
+
+  ollama:
+    image: ollama/ollama:latest
+
+    ports:
+      - "127.0.0.1:11436:11434"
+
+    volumes:
+      - ollama_data:/root/.ollama
+
+    restart: unless-stopped
+
+
+# =====================================
+# PERSISTENT VOLUMES
+# =====================================
+
+volumes:
+  app_data:
+  ollama_data:
