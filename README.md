@@ -114,8 +114,8 @@ Python does not need to be installed locally when running the application with D
 ### 1. Clone the Repository
 
 ```bash
-git clone <YOUR_REPOSITORY_URL>
-cd AI-Expense-Tracker
+git clone https://github.com/bilalsaleh00/Module-Project-AI-Powered-Application.git
+cd Module-Project-AI-Powered-Application
 ```
 
 ### 2. Configure Environment Variables
