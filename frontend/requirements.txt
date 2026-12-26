@@ -1,10 +1,4 @@
-fastapi
-uvicorn
-sqlalchemy
-pydantic[email]
-python-jose[cryptography]
-pwdlib[argon2]
-python-dotenv
-chromadb
-tokenizers==0.22.2
+streamlit
 requests
+pandas
+plotly
